@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Varritech - Open Weights Deployment</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Chakra Petch', sans-serif;
+            width: 1200px;
+            height: 1200px;
+            overflow: hidden;
+            background: #0a0020;
+            position: relative;
+        }
+        
+        /* Background gradient blobs */
+        .blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.6;
+        }
+        
+        .blob-1 {
+            width: 600px;
+            height: 600px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            top: -200px;
+            right: -200px;
+        }
+        
+        .blob-2 {
+            width: 500px;
+            height: 500px;
+            background: linear-gradient(225deg, #f093fb 0%, #f5576c 100%);
+            bottom: -150px;
+            left: -150px;
+        }
+        
+        .blob-3 {
+            width: 400px;
+            height: 400px;
+            background: linear-gradient(45deg, #4facfe 0%, #00f2fe 100%);
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+        
+        /* Scanlines overlay */
+        .scanlines {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: repeating-linear-gradient(
+                0deg,
+                rgba(0, 0, 0, 0.1),
+                rgba(0, 0, 0, 0.1) 1px,
+                transparent 1px,
+                transparent 2px
+            );
+            pointer-events: none;
+            z-index: 10;
+        }
+        
+        /* Vignette */
+        .vignette {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(ellipse at center, transparent 0%, rgba(10, 0, 32, 0.8) 100%);
+            pointer-events: none;
+            z-index: 11;
+        }
+        
+        /* Bauhaus geometric shapes */
+        .bauhaus-shape {
+            position: absolute;
+            opacity: 0.12;
+        }
+        
+        .shape-1 {
+            width: 120px;
+            height: 120px;
+            border: 3px solid #d4fc79;
+            top: 150px;
+            left: 100px;
+            transform: rotate(45deg);
+        }
+        
+        .shape-2 {
+            width: 80px;
+            height: 80px;
+            background: #96e6a1;
+            border-radius: 50%;
+            top: 400px;
+            right: 150px;
+        }
+        
+        .shape-3 {
+            width: 0;
+            height: 0;
+            border-left: 60px solid transparent;
+            border-right: 60px solid transparent;
+            border-bottom: 100px solid #d4fc79;
+            bottom: 300px;
+            left: 200px;
+            transform: rotate(-15deg);
+        }
+        
+        .shape-4 {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, #96e6a1 0%, #d4fc79 100%);
+            bottom: 500px;
+            right: 250px;
+            clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+        }
+        
+        .shape-5 {
+            width: 150px;
+            height: 150px;
+            border: 4px solid #96e6a1;
+            border-radius: 30px;
+            top: 600px;
+            right: 100px;
+            transform: rotate(30deg);
+        }
+        
+        /* Main content container */
+        .container {
+            position: relative;
+            z-index: 20;
+            width: 100%;
+            height: 100%;
+            padding: 80px 100px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        
+        /* Header with logo */
+        .header {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+        
+        .logo-container {
+            width: 80px;
+            height: 80px;
+            background-image: url('varritech-logo.png');
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center;
+            filter: invert(1) brightness(2);
+        }
+        
+        .brand-name {
+            color: #ffffff;
+            font-size: 28px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+        
+        /* Hook - strikethrough + chartreuse pivot */
+        .hook-container {
+            margin-bottom: 60px;
+        }
+        
+        .hook-strikethrough {
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 56px;
+            font-weight: 700;
+            text-decoration: line-through;
+            text-decoration-thickness: 3px;
+            text-decoration-color: #d4fc79;
+            margin-bottom: 10px;
+        }
+        
+        .hook-pivot {
+            color: #d4fc79;
+            font-size: 64px;
+            font-weight: 700;
+            line-height: 1.1;
+        }
+        
+        /* Stat pills */
+        .stats-container {
+            display: flex;
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+        
+        .stat-pill {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 16px;
+            padding: 24px 32px;
+            flex: 1;
+        }
+        
+        .stat-value {
+            color: #d4fc79;
+            font-size: 42px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        
+        .stat-label {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 16px;
+            font-weight: 500;
+            line-height: 1.4;
+        }
+        
+        /* Glassmorphism diff card */
+        .diff-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 24px;
+            padding: 40px;
+            margin-bottom: 60px;
+            flex-grow: 1;
+        }
+        
+        .diff-title {
+            color: #ffffff;
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 24px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .diff-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .diff-row:last-child {
+            border-bottom: none;
+        }
+        
+        .diff-label {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 18px;
+        }
+        
+        .diff-api {
+            color: #ff6b6b;
+            font-size: 20px;
+            font-weight: 600;
+        }
+        
+        .diff-selfhosted {
+            color: #d4fc79;
+            font-size: 20px;
+            font-weight: 600;
+        }
+        
+        /* CTA section */
+        .cta-container {
+            text-align: center;
+        }
+        
+        .cta-text {
+            color: #ffffff;
+            font-size: 28px;
+            font-weight: 600;
+            margin-bottom: 24px;
+            letter-spacing: 1px;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(135deg, #d4fc79 0%, #96e6a1 100%);
+            color: #0a0020;
+            font-size: 24px;
+            font-weight: 700;
+            padding: 20px 48px;
+            border-radius: 12px;
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            box-shadow: 0 8px 32px rgba(212, 252, 121, 0.3);
+        }
+        
+        /* Tagline */
+        .tagline {
+            position: absolute;
+            bottom: 40px;
+            right: 100px;
+            color: rgba(255, 255, 255, 0.4);
+            font-size: 16px;
+            font-weight: 500;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            z-index: 20;
+        }
+    </style>
+</head>
+<body>
+    <!-- Background blobs -->
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+    
+    <!-- Scanlines and vignette -->
+    <div class="scanlines"></div>
+    <div class="vignette"></div>
+    
+    <!-- Bauhaus shapes -->
+    <div class="bauhaus-shape shape-1"></div>
+    <div class="bauhaus-shape shape-2"></div>
+    <div class="bauhaus-shape shape-3"></div>
+    <div class="bauhaus-shape shape-4"></div>
+    <div class="bauhaus-shape shape-5"></div>
+    
+    <!-- Main content -->
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div class="logo-container"></div>
+            <div class="brand-name">VARRITECH</div>
+        </div>
+        
+        <!-- Hook -->
+        <div class="hook-container">
+            <div class="hook-strikethrough">API costs killing you?</div>
+            <div class="hook-pivot">Own Your AI Stack</div>
+        </div>
+        
+        <!-- Stats -->
+        <div class="stats-container">
+            <div class="stat-pill">
+                <div class="stat-value">$30K/mo</div>
+                <div class="stat-label">→ $800/mo<br/>with self-hosting</div>
+            </div>
+            <div class="stat-pill">
+                <div class="stat-value">100%</div>
+                <div class="stat-label">Policy-proof<br/>infrastructure</div>
+            </div>
+            <div class="stat-pill">
+                <div class="stat-value">1-click</div>
+                <div class="stat-label">Deploy Qwen,<br/>DeepSeek, Yi</div>
+            </div>
+        </div>
+        
+        <!-- Diff card -->
+        <div class="diff-card">
+            <div class="diff-title">Cost Comparison (10M tokens/day)</div>
+            <div class="diff-row">
+                <span class="diff-label">API (Anthropic/OpenAI)</span>
+                <span class="diff-api">$15,000-30,000/mo</span>
+            </div>
+            <div class="diff-row">
+                <span class="diff-label">Self-hosted (this kit)</span>
+                <span class="diff-selfhosted">~$800-2,000/mo</span>
+            </div>
+            <div class="diff-row">
+                <span class="diff-label">Break-even point</span>
+                <span class="diff-selfhosted">&gt;$5K/mo spend</span>
+            </div>
+        </div>
+        
+        <!-- CTA -->
+        <div class="cta-container">
+            <div class="cta-text">FORK THE REPO — DEPLOY IN 15 MINS</div>
+            <div class="cta-button">github.com/Varritech/open-weights-deploy</div>
+        </div>
+    </div>
+    
+    <!-- Tagline -->
+    <div class="tagline">Bold ideas wait for no one</div>
+</body>
+</html>
